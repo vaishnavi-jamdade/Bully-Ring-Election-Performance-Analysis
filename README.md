@@ -28,11 +28,10 @@ The project is based on a Python analysis notebook and a CSV dataset containing 
 
 ## 🔬 Research Question
 
-ID	Research question
-RQ1	How does the number of nodes affect message and election-time overhead?
-RQ2	How do pre-election node-failure rates affect the message count and election      time of both algorithms?
-RQ3	What is the impact of a pre-election coordinator-node failure?
-RQ4	Do the empirical measurements match the closed-form expectations for the          zero-failure Bully case?
+-RQ1	How does the number of nodes affect message and election-time overhead?
+-RQ2	How do pre-election node-failure rates affect the message count and election      time of both algorithms?
+-RQ3	What is the impact of a pre-election coordinator-node failure?
+-RQ4	Do the empirical measurements match the closed-form expectations for the          zero-failure Bully case?
 
 ---
 
