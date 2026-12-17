@@ -28,25 +28,25 @@ The project is based on a Python analysis notebook and a CSV dataset containing 
 
 ## 🔬 Research Question
 
--RQ1	How does the number of nodes affect message and election-time overhead?
--RQ2	How do pre-election node-failure rates affect the message count and election      time of both algorithms?
--RQ3	What is the impact of a pre-election coordinator-node failure?
--RQ4	Do the empirical measurements match the closed-form expectations for the          zero-failure Bully case?
+- RQ1	How does the number of nodes affect message and election-time overhead?
+- RQ2	How do pre-election node-failure rates affect the message count and election      time of both algorithms?
+- RQ3	What is the impact of a pre-election coordinator-node failure?
+- RQ4	Do the empirical measurements match the closed-form expectations for the          zero-failure Bully case?
 
 ---
 
 ## 📊 Parameters
-Algorithms	Bully and token-collection Ring
-Number of nodes	5, 10, 20, 50, 100
-Node-failure rates	0%, 10%, 20%, 30%, 40%
-Repetitions	20 per node-count and failure-rate configuration
-Configurations	5 node sizes × 5 failure rates = 25
-Scenarios	25 × 20 = 500 paired scenarios
-Algorithm-level records	500 per algorithm; 1,000 total
-Failure model	Pre-election crash-stop
-Network message delay	Uniformly sampled from 5–15 ms, as specified in the paper
-Timeout	40 ms
-Randomisation	Seeded paired scenarios
+- Algorithms	Bully and token-collection Ring
+- Number of nodes	5, 10, 20, 50, 100
+- Node-failure rates	0%, 10%, 20%, 30%, 40%
+- Repetitions	20 per node-count and failure-rate configuration
+- Configurations	5 node sizes × 5 failure rates = 25
+- Scenarios	25 × 20 = 500 paired scenarios
+- Algorithm-level records	500 per algorithm; 1,000 total
+- Failure model	Pre-election crash-stop
+- Network message delay	Uniformly sampled from 5–15 ms, as specified in the paper
+- Timeout	40 ms
+- Randomisation	Seeded paired scenarios
 
 The dataset contains the following parameters:
 
