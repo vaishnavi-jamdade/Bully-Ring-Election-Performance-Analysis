@@ -5,173 +5,170 @@ Performance analysis of Bully and Ring leader election algorithms under differen
 
 ## 📌 Project Overview
 
-This project focuses on the performance analysis of two distributed leader election algorithms:
+This project presents an experimental performance comparison of two leader-election algorithms used in distributed systems: the Bully Algorithm and a token-collection Ring Algorithm.
 
-* **Bully Algorithm**
-* **Ring Algorithm**
+A discrete-event simulation dataset is analysed to understand how system size and pre-election crash-stop node failures affect communication overhead, election completion time, and election correctness. The analysis uses paired experimental scenarios and statistical comparisons to study the trade-offs between the two evaluated algorithm implementations.
 
-The study evaluates their performance under different node failure conditions and different network sizes.
-
-The objective is to compare the behavior of both algorithms using measurable performance parameters such as election time, messages exchanged, election rounds, node failures, and success/failure of the election process.
+The project is based on a Python analysis notebook and a CSV dataset containing 1,000 algorithm-level records.
 
 ---
 
 ## 🎯 Objectives
 
-1. Implement the Bully leader election algorithm.
-2. Implement the Ring leader election algorithm.
-3. Simulate different node failure conditions.
-4. Analyze the performance of both algorithms.
-5. Compare the algorithms for different numbers of nodes.
-6. Study the effect of increasing node failures.
-7. Analyze election time and message complexity.
-8. Identify performance trends using graphs and statistical analysis.
+- Implement and evaluate the Bully and token-collection Ring leader-election approaches represented in the supplied experiment dataset.
+- Compare the total message transmission attempts of both algorithms.
+- Examine how increasing the number of nodes affects message overhead and election time.
+- Study the effect of different pre-election node-failure rates.
+- Analyse the effect of coordinator-node failure.
+- Verify whether each algorithm elects the highest-ID surviving node.
+- Compare zero-failure Bully message counts with the theoretical calculations included in the analysis.
+- Generate statistical comparison tables and performance graphs.
 
 ---
 
 ## 🔬 Research Question
 
-How does the performance of the Bully and Ring leader election algorithms vary under different node failure conditions and different network sizes?
+ID	Research question
+RQ1	How does the number of nodes affect message and election-time overhead?
+RQ2	How do pre-election node-failure rates affect the message count and election      time of both algorithms?
+RQ3	What is the impact of a pre-election coordinator-node failure?
+RQ4	Do the empirical measurements match the closed-form expectations for the          zero-failure Bully case?
 
 ---
 
 ## 📊 Parameters
+Algorithms	Bully and token-collection Ring
+Number of nodes	5, 10, 20, 50, 100
+Node-failure rates	0%, 10%, 20%, 30%, 40%
+Repetitions	20 per node-count and failure-rate configuration
+Configurations	5 node sizes × 5 failure rates = 25
+Scenarios	25 × 20 = 500 paired scenarios
+Algorithm-level records	500 per algorithm; 1,000 total
+Failure model	Pre-election crash-stop
+Network message delay	Uniformly sampled from 5–15 ms, as specified in the paper
+Timeout	40 ms
+Randomisation	Seeded paired scenarios
 
 The dataset contains the following parameters:
 
-* Algorithm
-* Number of Nodes
-* Failed Nodes
-* Active Nodes
-* Failure Rate (%)
-* Failure Condition
-* Coordinator Failure
-* Initiator Node
-* Coordinator Node
-* Messages Sent
-* Election Rounds
-* Election Time (ms)
-* Success/Failure
-* Execution Run
-* Random Seed
-* Messages per Active Node
-* Time per Active Node
+Column    	    Description
+record_id	    Unique record number
+algorithm	    Algorithm name: Bully or Ring
+nodes	        Total number of nodes in the system
+failure_rate	Configured node-failure rate, represented as a fraction (0.0–0.4)
+failed_nodes	Number of nodes that failed before election run	Repetition number
+seed	        Random seed for the paired scenario
+failure_condition	Failure scenario description
+coordinator_failed	Indicates whether the coordinator node failed
+initiator_id	   Node identifier that initiates the election
+elected_leader	   Leader selected by the algorithm
+expected_leader	   Expected highest-ID surviving node
+election_success	Indicates whether the election succeeded
+messages	       Total message transmission attempts
+msg_election	   ELECTION message/token attempts
+msg_ok	           OK response attempts
+msg_coordinator	COORDINATOR announcement attempts
+messages_to_failed	Transmission attempts directed to failed nodes
+timeouts	Number of timeout events
+election_rounds	Number of election rounds
+election_time_ms	Simulated election completion time in milliseconds
+messages_per_active_node	Message attempts per active node
+time_per_active_node_ms	Election time per active node
+failed_ids	Identifiers of failed nodes
 
 ---
 
 ## 🧪 Experimental Setup
 
-The algorithms are evaluated using different network sizes and node failure conditions.
-
-### Network Sizes
-
-* 5 nodes
-* 10 nodes
-* 20 nodes
-* 50 nodes
-* 100 nodes
-
-Multiple execution runs and random seeds are used to obtain performance measurements.
+Node sizes
+The experiment evaluates five system sizes:
+- 5 nodes
+- 10 nodes
+- 20 nodes
+- 50 nodes
+- 100 nodes
+Failure rates
+Each node size is tested at five pre-election failure rates:
+- 0% — no-failure baseline
+- 10%
+- 20%
+- 30%
+- 40%
+Each of the 25 combinations is repeated 20 times. Both algorithms are evaluated using paired scenario seeds to support like-for-like comparisons.
 
 ---
 
 ## 📈 Performance Metrics
 
-The following metrics are used for comparison:
-
-### 1. Election Time
-
-Measures the time required to complete the leader election process.
-
-### 2. Messages Sent
-
-Measures the total number of messages exchanged during the election.
-
-### 3. Election Rounds
-
-Measures the number of communication rounds required for leader election.
-
-### 4. Failure Rate
-
-Measures the proportion of failed nodes in the network.
-
-### 5. Success/Failure
-
-Determines whether the leader election was successfully completed.
-
-### 6. Messages per Active Node
-
-Measures communication overhead relative to the number of active nodes.
-
-### 7. Time per Active Node
-
-Measures election time relative to the number of active nodes.
+The project examines the following performance and correctness measures:
+1. Total message transmission attempts (messages): Total attempted transmissions, including attempts directed to crashed nodes.
+2. Election completion time (election_time_ms): Simulated time from election initiation until the coordinator announcement is complete.
+3. Timeouts (timeouts): Number of timeout events caused by unavailable nodes or unanswered messages.
+4. Election rounds (election_rounds): Number of rounds recorded for an election.
+5. Election success (election_success): Whether the election completes successfully.
+6. Leader correctness: Whether elected_leader matches expected_leader.
+7. Messages per active node (messages_per_active_node): Message attempts normalised by the number of active nodes.
+8. Time per active node (time_per_active_node_ms): Election time normalised by the number of active nodes.
 
 ---
 
 ## 🗂️ Project Structure
 
 ```text
-bully-ring-election-performance-analysis/
+Bully-Ring-Leader-Election/
 │
+├── BRCode.ipynb
+├── Final_csv.csv
 ├── README.md
 ├── requirements.txt
 │
-├── dataset/
-│   └── bully_ring_election_dataset.csv
-│
-├── src/
-│   ├── bully_algorithm.py
-│   ├── ring_algorithm.py
-│   └── performance_analysis.py
-│
-├── notebooks/
-│   └── performance_analysis.ipynb
-│
 ├── results/
-│   ├── performance_summary.csv
-│   └── figures/
+│   ├── fig2_msg_vs_n_f0.png
+│   ├── fig3_time_vs_n_f20.png
+│   ├── fig4_msg_vs_f_n50.png
+│   └── fig5_time_vs_f_n50.png
 │
-└── paper/
-    └── research_paper.pdf
+└── Research_Paper.pdf
 ```
 
 ---
 
 ## 🛠️ Technologies Used
 
-* Python
-* Google Colab
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Jupyter Notebook
+- Python 3 — programming language used for the analysis.
+- Google Collab — interactive notebook environment.
+- NumPy — numerical operations and array calculations.
+- Pandas — CSV loading, data filtering, grouping, and tabular summaries.
+- SciPy — statistical tests and effect-size-related calculations.
+- Matplotlib — generation of performance graphs.
+- CSV — storage format for the experimental dataset.
+- Git and GitHub — source-code and project version control.
 
 ---
 
 ## 📚 Algorithms
 
-### Bully Algorithm
+## Bully Algorithm
+The Bully Algorithm uses unique node identifiers. When a node starts an election, it sends ELECTION messages to nodes with higher identifiers. A live higher-ID node responds with an OK message and starts its own election if it has not already done so. The highest-ID surviving node eventually declares itself the coordinator and sends COORDINATOR messages to lower-ID nodes.
 
-The Bully algorithm elects the active process with the highest priority/identifier as the coordinator. When a coordinator fails, another active process initiates an election.
+Messages tracked: ELECTION, OK, and COORDINATOR.
+## Token-Collection Ring Algorithm
+In the evaluated Ring variant, nodes are arranged in a logical ring. An ELECTION token circulates through the live nodes and collects their identifiers. The maximum live identifier is selected as the leader. A COORDINATOR token then makes a second traversal to announce the selected leader.
 
-### Ring Algorithm
+When a successor has crashed, the sender records a failed transmission attempt, waits for the configured timeout, and tries the next ring position.
 
-The Ring algorithm organizes processes logically in a ring. An election message is passed through the ring, and the eligible process with the highest identifier is selected as coordinator.
+Messages tracked: ELECTION token and COORDINATOR announcement.
 
 ---
 
 ## 📊 Analysis
 
-The experimental results are analyzed using tables and visualizations to study:
-
-* Election time
-* Message overhead
-* Number of election rounds
-* Effect of node failures
-* Effect of network size
-* Algorithm behavior under different failure conditions
+- Zero-failure theoretical verification: Compares Bully ELECTION, OK, COORDINATOR, and total message counts with the closed-form calculations for zero-failure cases.
+- Failed-node configuration summary: Creates a table of failed-node counts across node sizes and failure rates.
+- Election correctness summary: Counts successful and failed elections, agreement violations, incorrect coordinator selections, and success rates for both algorithms.
+- Paired comparison across 25 configurations: Compares message attempts and election times for Bully and Ring using paired t-tests or Wilcoxon signed-rank tests, depending on the normality check. Bonferroni-adjusted p-values and effect-size estimates are reported.
+- Coordinator-failure comparison: Compares the two algorithms in scenarios where the coordinator is marked as failed.
+- Performance plots: Generates four figures with means and standard-deviation error bars.
 
 ---
 
