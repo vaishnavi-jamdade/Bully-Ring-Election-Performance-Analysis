@@ -50,30 +50,29 @@ The project is based on a Python analysis notebook and a CSV dataset containing 
 
 The dataset contains the following parameters:
 
-Column    	    Description
-record_id	    Unique record number
-algorithm	    Algorithm name: Bully or Ring
-nodes	        Total number of nodes in the system
-failure_rate	Configured node-failure rate, represented as a fraction (0.0–0.4)
-failed_nodes	Number of nodes that failed before election run	Repetition number
-seed	        Random seed for the paired scenario
-failure_condition	Failure scenario description
-coordinator_failed	Indicates whether the coordinator node failed
-initiator_id	   Node identifier that initiates the election
-elected_leader	   Leader selected by the algorithm
-expected_leader	   Expected highest-ID surviving node
-election_success	Indicates whether the election succeeded
-messages	       Total message transmission attempts
-msg_election	   ELECTION message/token attempts
-msg_ok	           OK response attempts
-msg_coordinator	COORDINATOR announcement attempts
-messages_to_failed	Transmission attempts directed to failed nodes
-timeouts	Number of timeout events
-election_rounds	Number of election rounds
-election_time_ms	Simulated election completion time in milliseconds
-messages_per_active_node	Message attempts per active node
-time_per_active_node_ms	Election time per active node
-failed_ids	Identifiers of failed nodes
+1. record_id	    Unique record number
+2. algorithm	    Algorithm name: Bully or Ring
+3. nodes	        Total number of nodes in the system
+4. failure_rate	Configured node-failure rate, represented as a fraction (0.0–0.4)
+5. failed_nodes	Number of nodes that failed before election run	Repetition number
+6. seed	        Random seed for the paired scenario
+7. failure_condition	Failure scenario description
+8. coordinator_failed	Indicates whether the coordinator node failed
+9. initiator_id	   Node identifier that initiates the election
+10. elected_leader	   Leader selected by the algorithm
+11. expected_leader	   Expected highest-ID surviving node
+12. election_success	Indicates whether the election succeeded
+13. messages	       Total message transmission attempts
+14. msg_election	   ELECTION message/token attempts
+15. msg_ok	           OK response attempts
+16. msg_coordinator	COORDINATOR announcement attempts
+17. messages_to_failed	Transmission attempts directed to failed nodes
+18. timeouts	Number of timeout events
+19. election_rounds	Number of election rounds
+20. election_time_ms	Simulated election completion time in milliseconds
+21. messages_per_active_node	Message attempts per active node
+22. time_per_active_node_ms	Election time per active node
+23. failed_ids	Identifiers of failed nodes
 
 ---
 
